@@ -31,9 +31,7 @@ We evaluate `Uni-DAD` on two comprehensive benchmarks for few-shot image generat
 - 🚀 **2026-03-17** — Created this **GitHub** repository and uploaded the first version of the FSIG code.
 - ⚠️ **2026-03-17** — The current codebase is an initial release and has not yet been fully tested.
 - 🚀 **2026-03-23** — Uploaded the first version of the SDP code.
-- 🛠️ **2026-11-27** — Optional EMA, learning-rate decay, periodic evaluation and full resume for FSIG and SDP (all off by default). Fixed the SDP launch scripts (they exited with `unbound variable`), pinned `numpy<2` / `opencv-python<4.11` for PyTorch 2.0.1, and W&B now respects `WANDB_MODE`.
 - 🤗 **2026-11-28** — Released FSIG weights for 10-shot [Babies](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) and [MetFaces](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG).
-- 🗂️ **2026-11-28** — Reorganized the documentation: one README per application ([FSIG](1_FSIG/README.md), [SDP](2_SDP/README.md)).
 - 🔜 **Coming soon** — SDP weights (cat2, teapot).
 
 ## Table of Contents
@@ -51,12 +49,12 @@ We evaluate `Uni-DAD` on two comprehensive benchmarks for few-shot image generat
 
 Uni-DAD generators for few-shot image generation (10-shot, NFE = 3, with target teacher), on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG):
 
-| Target domain (10-shot) | FID ↓ (5K samples) | Intra-LPIPS ↑ | Download | Notes |
+| Target domain (10-shot) | FID ↓ (5K samples) | Intra-LPIPS ↑ | Download |
 |---|---|---|---|---|
-| Babies | **46.03** | **0.436** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/babies/checkpoint_model_007000/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) | generator EMA, iteration 7K |
-| MetFaces | **58.93** | **0.372** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/metfaces/checkpoint_model_000000/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | average of the iteration 16K and 19K generators |
+| Babies | **46.03** | **0.436** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) |
+| MetFaces | **58.93** | **0.372** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | 
 
-Sunglasses, Cats and the SDP subjects (cat2, teapot) are coming soon.
+Cats and the SDP subjects (cat2, teapot) are coming soon.
 
 ## Getting Started
 
