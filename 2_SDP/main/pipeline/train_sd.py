@@ -1150,8 +1150,13 @@ class Trainer:
                 last_pause = max(getattr(args, "gen_pause_steps", []) or [step])
             except Exception:
                 last_pause = step
-            if int(step) == int(last_pause) and self.accelerator.is_main_process:
-                from dmd2_eval import summarize_instance_eval
+            try:
+                from dmd2_eval import summarize_instance_eval   # not included in this repository
+            except ImportError:
+                summarize_instance_eval = None
+                self.accelerator.print("[eval/final] dmd2_eval not available; skipping the run-wide summary "
+                                       "(per-step metrics are in <gen>/<class_instance>/<run>/eval/)")
+            if summarize_instance_eval is not None and int(step) == int(last_pause) and self.accelerator.is_main_process:
                 # summarize EACH instance you touched in this run
                 touched_instances = []
                 for inst_id in target_ids:
