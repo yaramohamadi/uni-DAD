@@ -50,7 +50,7 @@ We evaluate `Uni-DAD` on two comprehensive benchmarks for few-shot image generat
 Uni-DAD generators for few-shot image generation (10-shot, NFE = 3, with target teacher), on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG):
 
 | Target domain (10-shot) | FID ↓ (5K samples) | Intra-LPIPS ↑ | Download |
-|---|---|---|---|---|
+|---|---|---|---|
 | Babies | **46.03** | **0.436** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) |
 | MetFaces | **58.93** | **0.372** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | 
 
