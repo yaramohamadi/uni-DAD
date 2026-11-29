@@ -39,6 +39,13 @@ GAN_G="${GAN_G:-0.001}"
 GAN_D="${GAN_D:-0.01}"
 # set GRAD_CKPT=--gradient_checkpointing to fit ~48 GB GPUs
 GRAD_CKPT="${GRAD_CKPT:-}"
+# base SD1.5 weights (runwayml/stable-diffusion-v1-5 was removed from the Hugging Face Hub)
+MODEL_ID="${MODEL_ID:-stable-diffusion-v1-5/stable-diffusion-v1-5}"
+# Uni-DAD dual-domain DMD (paper Appx 8.4): a = 0.75 -> source 0.25, target 0.75,
+# target teacher updated every 10 steps like the generator
+DM_W_SRC="${DM_W_SRC:-0.25}"
+DM_W_TGT="${DM_W_TGT:-0.75}"
+TT_RATIO="${TT_RATIO:-10}"
 # Optional stabilisers (read by train_sd.py from the environment, off by default):
 #   UNIDAD_EMA_DECAY=0.998 UNIDAD_EMA_DEVICE=cuda|cpu UNIDAD_EMA_EVAL=1
 #   UNIDAD_LR_DECAY_START=0.5 UNIDAD_LR_MIN_RATIO=0.1
@@ -54,7 +61,7 @@ exec torchrun \
   --rdzv_endpoint=${MASTER_ADDR}:${MASTER_PORT} \
   --rdzv_id=${RDZV_ID} \
   main/pipeline/train_sd.py \
-  --model_id "runwayml/stable-diffusion-v1-5" \
+  --model_id "${MODEL_ID}" \
   --real_image_path "$LMDB_PATH" \
   --train_lmdb_path "$LMDB_PATH" \
   --rare_token prt \
@@ -74,6 +81,11 @@ exec torchrun \
   --log_loss \
   --gen_include_labels "${INSTANCE_ID}" \
   --dfake_gen_update_ratio 10 \
+  --use_source_teacher \
+  --enable_target_teacher \
+  --dm_weight_source "${DM_W_SRC}" \
+  --dm_weight_target "${DM_W_TGT}" \
+  --dteacher_update_ratio "${TT_RATIO}" \
   --diffusion_gan \
   --diffusion_gan_max_timestep 1000 \
   --ckpt_only_path "$CHECKPOINT_PATH/checkpoint_model_041000" \
