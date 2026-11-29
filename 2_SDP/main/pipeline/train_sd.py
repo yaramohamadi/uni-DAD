@@ -1173,6 +1173,28 @@ class Trainer:
 
 
 
+    def _opt_step_offloaded(self, opt):
+        """optimizer.step(); with UNIDAD_SDP_OFFLOAD_SPARSE_OPT=1 the optimizer state lives in CPU
+        memory between steps. Used for the generator and target teacher, which update only every
+        dfake_gen_update_ratio / dteacher_update_ratio steps. Same math; only tensors that were on
+        the GPU are moved back to it (AdamW keeps 'step' on the CPU)."""
+        if os.environ.get("UNIDAD_SDP_OFFLOAD_SPARSE_OPT", "0") != "1":
+            opt.step()
+            return
+        inner = getattr(opt, "optimizer", opt)
+        moved = getattr(inner, "_unidad_offloaded", [])
+        for st, k in moved:                       # CPU -> GPU for this step
+            st[k] = st[k].to(self.accelerator.device, non_blocking=True)
+        opt.step()
+        moved = []
+        for st in inner.state.values():           # GPU -> CPU until the next step
+            for k, v in st.items():
+                if torch.is_tensor(v) and v.is_cuda:
+                    st[k] = v.to("cpu", non_blocking=True)
+                    moved.append((st, k))
+        inner._unidad_offloaded = moved
+        torch.cuda.synchronize()
+
     @torch.no_grad()
     def _gen_ema_update(self):
         self.gen_ema_updates += 1
@@ -1503,7 +1525,7 @@ class Trainer:
                 #generator_grad_norm = accelerator.clip_grad_norm_(self.model.feedforward_model.parameters(), self.max_grad_norm)
                 generator_grad_norm = self.accelerator.clip_grad_norm_( self.model.feedforward_model.parameters(), self.max_grad_norm)
 
-            self.optimizer_generator.step()
+            self._opt_step_offloaded(self.optimizer_generator)
             # if we also compute gan loss, the classifier may also receive gradient 
             # zero out guidance model's gradient avoids undesired gradient accumulation
             _check_params(self.model.feedforward_model, "gen/params")
@@ -1626,7 +1648,7 @@ class Trainer:
             if self.tt_optimizer is not None:
                 # ---- IMPORTANT: step the TEACHER optimizer (NOT the guidance optimizer) ----
                 _ = self.accelerator.clip_grad_norm_(self.tt_params, self.max_grad_norm)
-                self.tt_optimizer.step()
+                self._opt_step_offloaded(self.tt_optimizer)
                 self.tt_optimizer.zero_grad(set_to_none=True)
                 self.tt_scheduler.step()
             else:
