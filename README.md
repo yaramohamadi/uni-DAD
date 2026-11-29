@@ -32,7 +32,8 @@ We evaluate `Uni-DAD` on two comprehensive benchmarks for few-shot image generat
 - ⚠️ **2026-03-17** — The current codebase is an initial release and has not yet been fully tested.
 - 🚀 **2026-03-23** — Uploaded the first version of the SDP code.
 - 🛠️ **2026-11-27** — Optional EMA, learning-rate decay, periodic evaluation and full resume for FSIG and SDP (all off by default). Fixed the SDP launch scripts (they exited with `unbound variable`), pinned `numpy<2` / `opencv-python<4.11` for PyTorch 2.0.1, and W&B now respects `WANDB_MODE`.
-- 🔜 **Coming soon** — Trained weights.
+- 🤗 **2026-11-28** — Released FSIG weights for 10-shot [Babies](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) and [MetFaces](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG).
+- 🔜 **Coming soon** — SDP weights (cat2, teapot).
 
 ## Table of Contents
 
@@ -162,9 +163,18 @@ This script installs all required packages and sets up the environment.
 ### Weights
 
 #### FSIG - Unconditional Generation
-To use our trained models for generating images, download [Babies weights]() and [Sunglasses weights](). To train your own model, first download the [guided-DDPM weights trained on FFHQ 256×256](https://github.com/yandex-research/ddpm-segmentation) and save it as `1_FSIG/checkpoints/ffhq.pt`. The checkpoint file needs to be pointed to by ```--model_id``` or ```CHECKPOINT_INIT``` in your config or bash scripts.
+To use our trained models for generating images, download the [Babies weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) or the [MetFaces weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) from [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG) (10-shot, NFE = 3, with target teacher):
+
+| Target domain | FID ↓ | Intra-LPIPS ↑ | Paper (Table 1) | Notes |
+|---|---|---|---|---|
+| [Babies](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) | 46.03 | 0.436 | 45.09 / 0.46 | generator EMA, iteration 7K |
+| [MetFaces](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | 58.93 | 0.372 | 58.13 / 0.36 | average of the iteration 16K and 19K generators |
+
+These were re-trained with this code on a single 48 GB GPU and evaluated with the paper protocol (5K samples, single evaluation). See the [model card](https://huggingface.co/elbahramino/uni-DAD-FSIG) for details. Sunglasses and Cats weights are not released yet.
+
+To train your own model, first download the [guided-DDPM weights trained on FFHQ 256×256](https://github.com/yandex-research/ddpm-segmentation) and save it as `1_FSIG/checkpoints/ffhq.pt`. The checkpoint file needs to be pointed to by ```--model_id``` or ```CHECKPOINT_INIT``` in your config or bash scripts.
 #### SDP - Conditional Generation (Subject Driven Perosnalization)
-To use one of our trained models for generating images, download [cat2 weights]() or [teapot weights](). To train your own model, first download the [SDv1.5 weigths trained on LAION 5+](https://huggingface.co/tianweiy/DMD2/tree/main/model/sdv1.5/laion6.25_sd_baseline_8node_guidance1.75_lr5e-7_seed10_dfake10_diffusion1000_gan1e-3_resume_fid8.35_checkpoint_model_041000).
+Trained SDP weights (cat2, teapot) are coming soon. To train your own model, first download the [SDv1.5 weigths trained on LAION 5+](https://huggingface.co/tianweiy/DMD2/tree/main/model/sdv1.5/laion6.25_sd_baseline_8node_guidance1.75_lr5e-7_seed10_dfake10_diffusion1000_gan1e-3_resume_fid8.35_checkpoint_model_041000).
 
 ### Data 
 
@@ -289,7 +299,7 @@ To generate samples and evaluate a trained model, use:
 bash 1_FSIG/experiments/test.sh
 ```
 
-To use our trained models for generating images, download [Babies weights]() and [Sunglasses weights](). The code for FID, Intra-LPIPS, and precision/recall (PRDC) computations is provided under `1_FSIG/main/dhariwal/evaluation_util.py`.
+To use our trained models, download the [Babies weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) or the [MetFaces weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) and point `OUTPUT_PATH` to the downloaded folder (see the [model card](https://huggingface.co/elbahramino/uni-DAD-FSIG)). The code for FID, Intra-LPIPS, and precision/recall (PRDC) computations is provided under `1_FSIG/main/dhariwal/evaluation_util.py`.
 
 During training, the best performing checkpoint is saved under ... . The following example generates 5000 samples from the best checkpoint folder and evaluates a trained student on the 10-shot Babies target set using FID and Intra-LPIPS:
 
@@ -373,7 +383,7 @@ source venv/bin/activate
 This script installs all required packages and sets up the environment.
 
 ### Weights
-To use one of our trained models for generating images, download [cat2 weights]() or [teapot weights](). To train your own model, first download the [SDv1.5 weigths trained on LAION 5+](https://huggingface.co/tianweiy/DMD2/tree/main/model/sdv1.5/laion6.25_sd_baseline_8node_guidance1.75_lr5e-7_seed10_dfake10_diffusion1000_gan1e-3_resume_fid8.35_checkpoint_model_041000).
+Trained SDP weights (cat2, teapot) are coming soon. To train your own model, first download the [SDv1.5 weigths trained on LAION 5+](https://huggingface.co/tianweiy/DMD2/tree/main/model/sdv1.5/laion6.25_sd_baseline_8node_guidance1.75_lr5e-7_seed10_dfake10_diffusion1000_gan1e-3_resume_fid8.35_checkpoint_model_041000).
 
 ### Data 
 The provided 5/6-shot target dataset from Dreambooth can be created following the README instructions in `2_SDP/main/prepare_data/`. To use your own target set, first resize your images to 521x521 with `1_FSIG/util_scripts/resize_dataset.py`. Then arrange them following the same structure as the provided examples (e.g., `2_SDP/data/instance_images/cat2/`). Finally, convert the raw images into LMDB format following the same `2_SDP/main/prepare_data/` instructions.
