@@ -71,13 +71,27 @@ To evaluate a released model, see [3) Test only](#3-test-only).
 
 ## Data
 
-The 10-shot target sets for Babies and MetFaces are in `1_FSIG/datasets/targets/`, in raw and LMDB formats. To use your own target set:
+All four 10-shot target sets and their FID statistics are included, so no download is needed:
+
+| Domain | 10-shot target set | FID statistics | Source of the 10 shots | Source of the FID set |
+|---|---|---|---|---|
+| Babies | `targets/10_babies/` (+ `_lmdb`) | `fid_npz/babies.npz` (2,492 images) | [CDC](https://github.com/utkarshojha/few-shot-gan-adaptation) | CDC Babies test set |
+| Sunglasses | `targets/10_sunglasses/` (+ `_lmdb`) | `fid_npz/sunglasses.npz` (2,857 images) | [CDC](https://github.com/utkarshojha/few-shot-gan-adaptation) (FFHQ IDs) | FFHQ images labelled *Sunglasses* in [ffhq-features-dataset](https://github.com/DCGM/ffhq-features-dataset), list in `fid_lists/sunglasses_ffhq_ids.txt` |
+| MetFaces | `targets/10_metfaces/` (+ `_lmdb`) | `fid_npz/metfaces.npz` (1,336 images) | [MetFaces](https://github.com/NVlabs/metfaces-dataset) | full MetFaces |
+| Cats | `targets/10_cat/` (+ `_lmdb`) | `fid_npz/cat.npz` (5,000 images) | [AFHQ v1](https://github.com/clovaai/stargan-v2) `train/cat` | AFHQ v1 `train/cat`, list in `fid_lists/cat_afhq_v1_train_files.txt` |
+
+Paths are relative to `1_FSIG/datasets/`. The 10-shot images are the ones shown in the paper (Appendix, Fig. 7). Images are resized to 256×256 with bilinear filtering (`util_scripts/resize_dataset.py`), and FID statistics are computed with `compute_statistics_of_path` in `main/dhariwal/evaluation_util.py` (Inception features, at most 5,000 images, in sorted file-name order).
+
+Note: the original CDC download links for the full Sunglasses set are no longer online. `sunglasses.npz` is rebuilt from FFHQ with the public attribute labels above (all 10 shots are in it), so it may differ slightly from the 2.7K-image set used by earlier work.
+
+To use your own target set:
 
 1. Resize the images to 256×256 with `1_FSIG/util_scripts/resize_dataset.py`.
 2. Arrange them like the examples (e.g., `1_FSIG/datasets/targets/10_babies/0/`) and add a `dataset.json` listing the images.
-3. Convert them to LMDB with `1_FSIG/util_scripts/create_fewshot_lmdb.py` (adapt its arguments / paths).
+3. Convert them to LMDB: `python 1_FSIG/util_scripts/create_fewshot_lmdb.py --data_path 1_FSIG/datasets/targets/10_<name> --lmdb_path 1_FSIG/datasets/targets/10_<name>_lmdb`.
+4. For FID, resize the full target set the same way and save `compute_statistics_of_path(<folder>)` as `1_FSIG/datasets/fid_npz/<name>.npz` (see `util_scripts/generate_fid_npz.py`).
 
-For FID, download the full [Babies](https://drive.google.com/file/d/1xBpBRmPRoVXsWerv_zx4kQ4nDQUOsqu_/view), [Sunglasses](https://drive.google.com/file/d/1Uu5y_y8Rjxbj2VEzvT3aBHyn4pltFgyX/view), [MetFaces](https://github.com/NVlabs/metfaces-dataset) and [AFHQ-Cat](https://drive.google.com/file/d/1_-cDkzqz3LlotXSYMBXZLterSQe4fR7S/view) datasets. Resize them to 256×256 with `resize_dataset.py`, convert them with `1_FSIG/util_scripts/generate_fid_npz.py`, and save the outputs in `1_FSIG/datasets/fid_npz/` as `babies.npz`, `cat.npz`, `metfaces.npz` and `sunglasses.npz`. `babies.npz` and `metfaces.npz` are already included.
+Use the folder name as `DATASET_NAME` (e.g. `DATASET_NAME=cat` or `DATASET_NAME=sunglasses`).
 
 ## Config and W&B logging
 
