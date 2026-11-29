@@ -58,12 +58,12 @@ If you do not use `conda`, adapt the commands inside `setup_env.sh` to your envi
 
 **Released Uni-DAD generators** (10-shot, NFE = 3, with target teacher) are on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG):
 
-| Target domain (10-shot) | FID ↓ | Intra-LPIPS ↑ | Download | Notes |
+| Target domain (10-shot) | FID ↓ (5K samples) | Intra-LPIPS ↑ | Download | Notes |
 |---|---|---|---|---|
 | Babies | **46.03** | **0.436** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/babies/checkpoint_model_007000/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) | generator EMA, iteration 7K |
 | MetFaces | **58.93** | **0.372** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/metfaces/checkpoint_model_000000/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | average of the iteration 16K and 19K generators |
 
-They were re-trained with this code on a single 48 GB GPU and evaluated with the paper protocol (5K samples, single evaluation); see the [model card](https://huggingface.co/elbahramino/uni-DAD-FSIG). Sunglasses and Cats weights are not released yet. To evaluate them, see [3) Test only](#3-test-only).
+Sunglasses and Cats weights are not released yet. To evaluate them, see [3) Test only](#3-test-only).
 
 **Source model for training**: download the [Guided-DDPM weights trained on FFHQ 256×256](https://github.com/yandex-research/ddpm-segmentation) and save them as `1_FSIG/checkpoints/ffhq.pt`. Point `--model_id` or `CHECKPOINT_INIT` to this file.
 
