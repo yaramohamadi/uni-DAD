@@ -62,8 +62,8 @@ The two applications have separate environments and instructions:
 
 | Application | Backbone | Instructions |
 |---|---|---|
-| **Few-shot Image Generation (FSIG)** | Guided-DDPM, FFHQ 256×256 | [`1_FSIG/README.md`](1_FSIG/README.md) |
-| **Subject-driven Personalization (SDP)** | SDv1.5 (DMD2-distilled) | [`2_SDP/README.md`](2_SDP/README.md) |
+| **Few-shot Image Generation (FSIG)** | Guided-DDPM, FFHQ | [`1_FSIG/README.md`](1_FSIG/README.md) |
+| **Subject-driven Personalization (SDP)** | SDv1.5, DreamBooth | [`2_SDP/README.md`](2_SDP/README.md) |
 
 Each README covers the environment, weights, data, training (with a parallel streaming evaluator), testing, and the optional EMA / learning-rate decay.
 
