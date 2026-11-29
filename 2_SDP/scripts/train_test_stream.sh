@@ -46,6 +46,8 @@ MODEL_ID="${MODEL_ID:-stable-diffusion-v1-5/stable-diffusion-v1-5}"
 DM_W_SRC="${DM_W_SRC:-0.25}"
 DM_W_TGT="${DM_W_TGT:-0.75}"
 TT_RATIO="${TT_RATIO:-10}"
+# steps at which training pauses to generate samples and compute CLIP/DINO metrics
+GEN_PAUSE_STEPS="${GEN_PAUSE_STEPS:-1,200,600,800,1000,1200,1600,2000,2200,2600,3000,3500,4000,4500,5000,6000,7000,8000,9000,10000}"
 # Optional stabilisers (read by train_sd.py from the environment, off by default):
 #   UNIDAD_EMA_DECAY=0.998 UNIDAD_EMA_DEVICE=cuda|cpu UNIDAD_EMA_EVAL=1
 #   UNIDAD_LR_DECAY_START=0.5 UNIDAD_LR_MIN_RATIO=0.1
@@ -97,7 +99,7 @@ exec torchrun \
   --grid_size 4 \
   --cache_dir "$RUN_ROOT/.cache/dmd2" \
   --skip_accelerate_state \
-  --gen_pause_steps 1,200,600,800,1000,1200,1600,2000,2200,2600,3000,3500,4000,4500,5000,6000,7000,8000,9000,10000 \
+  --gen_pause_steps "${GEN_PAUSE_STEPS}" \
   --gen_prompts_file $PROMPT_PATH \
   --gen_outputs_root "$GEN_OUT_ROOT" \
   --gen_training_name "$WANDB_NAME" \
