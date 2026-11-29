@@ -2,8 +2,8 @@
 set -euo pipefail
 set -x
 
-export CUDA_LAUNCH_BLOCKING=1
-export TORCH_DISTRIBUTED_DEBUG=DETAIL
+export CUDA_LAUNCH_BLOCKING="${CUDA_LAUNCH_BLOCKING:-1}"   # debug setting; set 0 for speed (results unchanged)
+export TORCH_DISTRIBUTED_DEBUG="${TORCH_DISTRIBUTED_DEBUG:-DETAIL}"
 export PYTHONFAULTHANDLER=1
 export NCCL_ASYNC_ERROR_HANDLING=1
 
