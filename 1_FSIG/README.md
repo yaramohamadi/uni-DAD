@@ -34,7 +34,7 @@ All commands below are run from the **repository root**.
 │       ├── dhariwal_network.py
 │       └── evaluation_util.py     # FID, Intra-LPIPS, PRDC, few-shot dataset helpers
 ├── torch_utils/                   # Training utilities
-├── util_scripts/                  # LMDB creation, FID stats, resize, env setup
+├── util_scripts/                  # LMDB creation, FID stats, resize, env setup, eval_released.sh
 └── experiments/
     ├── defaults.sh                # Default configuration
     ├── train.sh                   # Training entry point (also called by train_test_stream.sh)
@@ -60,8 +60,8 @@ If you do not use `conda`, adapt the commands inside `setup_env.sh` to your envi
 
 | Target domain (10-shot) | FID ↓ (5K samples) | Intra-LPIPS ↑ | Download | Notes |
 |---|---|---|---|---|
-| Babies | **46.03** | **0.436** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/babies/checkpoint_model_007000/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) | generator EMA, iteration 7K |
-| MetFaces | **58.93** | **0.372** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/metfaces/checkpoint_model_000000/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | average of the iteration 16K and 19K generators |
+| Babies | **46.03** | **0.436** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/babies/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) | generator EMA, iteration 7K |
+| MetFaces | **58.93** | **0.372** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/metfaces/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | average of the iteration 16K and 19K generators |
 
 Sunglasses and Cats weights are not released yet. To evaluate them, see [3) Test only](#3-test-only).
 
@@ -187,10 +187,8 @@ bash 1_FSIG/experiments/test.sh
 Example: evaluate a **released** model from Hugging Face:
 
 ```bash
-huggingface-cli download elbahramino/uni-DAD-FSIG --include "FSIG/babies/*" --local-dir hf_weights
-DATASET_NAME=babies CATEGORY=babies OUTPUT_PATH=hf_weights/FSIG/babies \
-TOTAL_EVAL_SAMPLES=5000 NUM_DENOISING_STEP=3 UNIDAD_FAST_LPIPS=1 UNIDAD_EVAL_EXIT_WHEN_IDLE=1 \
-bash 1_FSIG/experiments/test.sh
+huggingface-cli download elbahramino/uni-DAD-FSIG FSIG/babies/pytorch_model.bin --local-dir hf_weights
+bash 1_FSIG/util_scripts/eval_released.sh babies hf_weights/FSIG/babies/pytorch_model.bin
 ```
 
 ## 4) Optional: EMA, LR decay and periodic evaluation
