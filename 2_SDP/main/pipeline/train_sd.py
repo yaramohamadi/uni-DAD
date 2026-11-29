@@ -449,7 +449,7 @@ class Trainer:
             
             tt_params = [p for p in tt_mod.parameters() if p.requires_grad]
             if len(tt_params) > 0:
-                self.tt_optimizer = torch.optim.AdamW(tt_params, lr=args.guidance_lr, betas=(0.9, 0.999), weight_decay=0.01)
+                self.tt_optimizer = torch.optim.AdamW(foreach=(os.environ.get('UNIDAD_SDP_ADAM_FOREACH', '1') == '1'), params=tt_params, lr=args.guidance_lr, betas=(0.9, 0.999), weight_decay=0.01)
             else:
                 self.tt_optimizer = None  # No optimizer for TT since it's frozen
 
@@ -637,7 +637,7 @@ class Trainer:
             )
 
         # --- Optimizers (already in your code, keep as-is) ---
-        self.optimizer_generator = torch.optim.AdamW(
+        self.optimizer_generator = torch.optim.AdamW(foreach=(os.environ.get('UNIDAD_SDP_ADAM_FOREACH', '1') == '1'), params=
             [param for param in self.model.feedforward_model.parameters() if param.requires_grad], 
             lr=args.generator_lr, 
             betas=(0.9, 0.999),  # pytorch's default 
@@ -661,7 +661,7 @@ class Trainer:
         accelerator.print(f"[init] guidance trainable params={n_guid:,}  (TT params excluded={n_tt_pre:,})")
         assert n_guid > 0, "[init] No trainable params in guidance (after excluding TT)!"
 
-        self.optimizer_guidance = torch.optim.AdamW(
+        self.optimizer_guidance = torch.optim.AdamW(foreach=(os.environ.get('UNIDAD_SDP_ADAM_FOREACH', '1') == '1'), params=
             self.guidance_params, 
             lr=args.guidance_lr, 
             betas=(0.9, 0.999),  # pytorch's default 
@@ -708,7 +708,7 @@ class Trainer:
 
             self.tt_params = [p for p in tt_mod.parameters() if p.requires_grad]
 
-            self.tt_optimizer = torch.optim.AdamW(
+            self.tt_optimizer = torch.optim.AdamW(foreach=(os.environ.get('UNIDAD_SDP_ADAM_FOREACH', '1') == '1'), params=
                 self.tt_params,
                 lr=args.guidance_lr,
                 betas=(0.9, 0.999),
