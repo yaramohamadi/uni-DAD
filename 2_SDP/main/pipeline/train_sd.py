@@ -54,7 +54,10 @@ import sys
 print(">>> argv:", " ".join(sys.argv), flush=True)
 
 generator_grad_norm = None
-ddp_kwargs = DistributedDataParallelKwargs(find_unused_parameters=False)
+# UNIDAD_DDP_FIND_UNUSED=1 is needed with --enable_target_teacher: the target-teacher turn
+# updates only the target UNet, so DDP sees the other guidance parameters unused.
+ddp_kwargs = DistributedDataParallelKwargs(
+    find_unused_parameters=os.environ.get("UNIDAD_DDP_FIND_UNUSED", "0") == "1")
 
 def _dist_ready():
     return dist.is_available() and dist.is_initialized()
