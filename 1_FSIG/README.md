@@ -56,14 +56,16 @@ If you do not use `conda`, adapt the commands inside `setup_env.sh` to your envi
 
 ## Weights
 
-**Released Uni-DAD generators** (10-shot, NFE = 3, with target teacher) are on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG):
+Uni-DAD generators for few-shot image generation (10-shot, NFE = 3, with target teacher), on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG):
 
-| Target domain (10-shot) | FID ↓ (5K samples) | Intra-LPIPS ↑ | Download | Notes |
-|---|---|---|---|---|
-| Babies | **46.03** | **0.436** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/babies/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) | generator EMA, iteration 7K |
-| MetFaces | **58.93** | **0.372** | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/metfaces/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | average of the iteration 16K and 19K generators |
+| Target domain (10-shot) | FID ↓ (5K samples) | Intra-LPIPS ↑ | Download |
+|---|---|---|---|
+| Babies | **46.03** | **0.436** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) |
+| MetFaces | **58.93** | **0.372** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | 
 
-Sunglasses and Cats weights are not released yet. To evaluate them, see [3) Test only](#3-test-only).
+Cats and the SDP subjects (cat2, teapot) are coming soon.
+
+To evaluate a released model, see [3) Test only](#3-test-only).
 
 **Source model for training**: download the [Guided-DDPM weights trained on FFHQ 256×256](https://github.com/yandex-research/ddpm-segmentation) and save them as `1_FSIG/checkpoints/ffhq.pt`. Point `--model_id` or `CHECKPOINT_INIT` to this file.
 
