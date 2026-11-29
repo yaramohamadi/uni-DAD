@@ -1177,12 +1177,13 @@ class Trainer:
 
 
 
-    def _opt_step_offloaded(self, opt):
+    def _opt_step_offloaded(self, opt, env="UNIDAD_SDP_OFFLOAD_SPARSE_OPT"):
         """optimizer.step(); with UNIDAD_SDP_OFFLOAD_SPARSE_OPT=1 the optimizer state lives in CPU
         memory between steps. Used for the generator and target teacher, which update only every
-        dfake_gen_update_ratio / dteacher_update_ratio steps. Same math; only tensors that were on
+        dfake_gen_update_ratio / dteacher_update_ratio steps (UNIDAD_SDP_OFFLOAD_GUIDANCE_OPT=1 does
+        the same for the fake teacher, which updates every step). Same math; only tensors that were on
         the GPU are moved back to it (AdamW keeps 'step' on the CPU)."""
-        if os.environ.get("UNIDAD_SDP_OFFLOAD_SPARSE_OPT", "0") != "1":
+        if os.environ.get(env, "0") != "1":
             opt.step()
             return
         inner = getattr(opt, "optimizer", opt)
@@ -1584,7 +1585,7 @@ class Trainer:
                 guidance_grad_norm = self.accelerator.clip_grad_norm_(self.guidance_params, self.max_grad_norm)
 
                 print("guidance_grad_norm", guidance_grad_norm)  
-                self.optimizer_guidance.step()
+                self._opt_step_offloaded(self.optimizer_guidance, env="UNIDAD_SDP_OFFLOAD_GUIDANCE_OPT")
                 _check_params(self.model.guidance_model, "guid/params")
                 self.optimizer_guidance.zero_grad()
         self.scheduler_guidance.step()
