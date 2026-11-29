@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 ENV_NAME="${ENV_NAME:-uni_dad_sdp}"
-ENV_YAML="${ENV_YAML:-$SCRIPT_DIR/uni_dad_sdp_environment.yml}"
+ENV_YAML="${ENV_YAML:-$SCRIPT_DIR/sdp_environment.yml}"
 
 # Optional cache location; user may override
 CACHE_DIR="${CACHE_DIR:-$SCRIPT_DIR/.cache}"
