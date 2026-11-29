@@ -1,3 +1,4 @@
+import os
 from main.utils import get_x0_from_noise
 from diffusers import UNet2DConditionModel, DDIMScheduler
 from main.models.sd_unet_forward import classify_forward
@@ -223,7 +224,11 @@ class SDGuidance(nn.Module):
         assert self.fake_guidance_scale == 1, "no guidance for fake"
 
         self.gradient_checkpointing = args.gradient_checkpointing 
-        if self.gradient_checkpointing and not (self.cls_on_clean_image and not self.use_multihead_gan):
+        # UNIDAD_SDP_GC_FAKE_UNET=0 keeps checkpointing on the generator only: with the multi-head
+        # GAN hooks, checkpointing the fake UNet fails in torch 2.0's non-reentrant recompute
+        # (IndexError in torch/utils/checkpoint.py inner_pack) during the generator backward.
+        _gc_fake = os.environ.get("UNIDAD_SDP_GC_FAKE_UNET", "1") == "1"
+        if self.gradient_checkpointing and _gc_fake and not (self.cls_on_clean_image and not self.use_multihead_gan):
             self.fake_unet.enable_gradient_checkpointing()
 
         self.num_train_timesteps = args.num_train_timesteps 
