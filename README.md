@@ -51,10 +51,10 @@ We evaluate `Uni-DAD` on two comprehensive benchmarks for few-shot image generat
 
 Uni-DAD generators for few-shot image generation (10-shot, NFE = 3, with target teacher), on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG):
 
-| Target domain | FID ↓ | Intra-LPIPS ↑ | Paper (Table 1) | Notes |
-|---|---|---|---|---|
-| [Babies](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) | 46.03 | 0.436 | 45.09 / 0.46 | generator EMA, iteration 7K |
-| [MetFaces](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | 58.93 | 0.372 | 58.13 / 0.36 | average of the iteration 16K and 19K generators |
+| Target domain (10-shot) | FID ↓ | Intra-LPIPS ↑ | Paper FID / Intra-LPIPS | Download | Notes |
+|---|---|---|---|---|---|
+| Babies | **46.03** | **0.436** | 45.09 / 0.46 | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/babies/checkpoint_model_007000/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) | generator EMA, iteration 7K |
+| MetFaces | **58.93** | **0.372** | 58.13 / 0.36 | [pytorch_model.bin](https://huggingface.co/elbahramino/uni-DAD-FSIG/resolve/main/FSIG/metfaces/checkpoint_model_000000/pytorch_model.bin) (2.2 GB) · [folder](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | average of the iteration 16K and 19K generators |
 
 These were re-trained with this code on a single 48 GB GPU and evaluated with the paper protocol (5K samples, single evaluation). See the [model card](https://huggingface.co/elbahramino/uni-DAD-FSIG) for how each one was made. Sunglasses, Cats and the SDP subjects (cat2, teapot) are coming soon.
 
