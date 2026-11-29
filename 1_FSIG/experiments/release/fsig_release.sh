@@ -2,8 +2,8 @@
 # Release-weights run for FSIG (paper Table 1, "Uni-DAD" row, with target teacher).
 #
 # Usage:
-#   bash release/fsig_release.sh <babies|metfaces> train   # phase 1: train, keep generator snapshots
-#   bash release/fsig_release.sh <babies|metfaces> eval    # phase 2: FID/LPIPS on every snapshot
+#   bash 1_FSIG/experiments/release/fsig_release.sh <babies|metfaces> train   # phase 1: train, keep generator snapshots
+#   bash 1_FSIG/experiments/release/fsig_release.sh <babies|metfaces> eval    # phase 2: FID/LPIPS on every snapshot
 #
 # Why two phases: on a single 48 GB GPU, training (37.7 GB with gradient checkpointing)
 # plus the streaming evaluator (14.7 GB) do not fit at the same time. So training saves a
@@ -23,7 +23,7 @@ case "$DS" in
 esac
 SRC_W=$(python3 -c "print(1-$A)")
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"   # repo root
 RUNS_ROOT="${RUNS_ROOT:-$REPO/1_FSIG/checkpoint_path}"
 RUN_NAME="${RUN_NAME:-release_${DS}_a${A}}"
 RUN_DIR="$RUNS_ROOT/$RUN_NAME"

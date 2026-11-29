@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # v2 release run for FSIG: paper Appx 8.1 recipe + stabilisers + in-training eval.
 #
-# Usage: bash release/fsig_release_v2.sh <babies|metfaces>
+# Usage: bash 1_FSIG/experiments/release/fsig_release_v2.sh <babies|metfaces>
 #
 # Changes vs the paper recipe (all opt-in in the code, set here):
 #   EMA of generator weights   UNIDAD_EMA_DECAY (per generator update; G updates every 5 iters)
@@ -20,7 +20,7 @@ case "$DS" in
 esac
 SRC_W=$(python3 -c "print(1-$A)")
 
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"   # repo root
 RUNS_ROOT="${RUNS_ROOT:-$REPO/1_FSIG/checkpoint_path}"
 SNAP_ROOT="${SNAP_ROOT:-$RUNS_ROOT}"   # generator snapshots (~2.2 GB each); put on a big disk if needed
 RUN_NAME="${RUN_NAME:-v2_${DS}_a${A}}"

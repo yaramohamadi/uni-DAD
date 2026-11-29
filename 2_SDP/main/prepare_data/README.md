@@ -28,12 +28,12 @@ a prt <class>
 
 ## Optional: Populate `data/instance_images`
 
-`download_dreambooth_instances.sh` can fill `data/instance_images` in two ways.
+`download_instances.sh` can fill `data/instance_images` in two ways.
 
 ### Option A: Download the DreamBooth instance set
 
 ```bash
-bash main/prepare_data/download_dreambooth_instances.sh
+bash main/prepare_data/download_instances.sh
 ```
 
 In this mode the script:
@@ -50,14 +50,14 @@ If you already have images on your machine, you can import them instead of downl
 For a folder that already contains one subfolder per subject:
 
 ```bash
-bash main/prepare_data/download_dreambooth_instances.sh \
+bash main/prepare_data/download_instances.sh \
   --local-source /path/to/my_subjects_root
 ```
 
 For one folder that contains images for a single subject directly:
 
 ```bash
-bash main/prepare_data/download_dreambooth_instances.sh \
+bash main/prepare_data/download_instances.sh \
   --local-source /path/to/my_subject \
   --subject-name my_subject
 ```
@@ -65,7 +65,7 @@ bash main/prepare_data/download_dreambooth_instances.sh \
 ### Overwrite existing folders
 
 ```bash
-bash main/prepare_data/download_dreambooth_instances.sh \
+bash main/prepare_data/download_instances.sh \
   --force-overwrite
 ```
 
