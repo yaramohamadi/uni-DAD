@@ -265,7 +265,7 @@ def load_lmdb_dataset(
     if dataset_path is None:
         return None, None
 
-    from main.data.sd_image_dataset import SDImageDatasetLMDB
+    from main.prepare_data.sd_image_dataset import SDImageDatasetLMDB
 
     try:
         dataset = SDImageDatasetLMDB(str(dataset_path), tokenizer_one=None)

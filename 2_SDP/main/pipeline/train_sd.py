@@ -56,6 +56,10 @@ print(">>> argv:", " ".join(sys.argv), flush=True)
 generator_grad_norm = None
 # UNIDAD_DDP_FIND_UNUSED=1 is needed with --enable_target_teacher: the target-teacher turn
 # updates only the target UNet, so DDP sees the other guidance parameters unused.
+# UNIDAD_CUDA_MEM_FRACTION (e.g. 0.95): cap PyTorch's share of the GPU so running out of memory
+# raises an error instead of silently spilling to system RAM (WSL / Windows drivers).
+if os.environ.get("UNIDAD_CUDA_MEM_FRACTION"):
+    torch.cuda.set_per_process_memory_fraction(float(os.environ["UNIDAD_CUDA_MEM_FRACTION"]))
 ddp_kwargs = DistributedDataParallelKwargs(
     find_unused_parameters=os.environ.get("UNIDAD_DDP_FIND_UNUSED", "0") == "1")
 
@@ -2114,7 +2118,8 @@ class Trainer:
             if self.step in self.args.gen_pause_steps:
                 self.accelerator.wait_for_everyone()
                 if self.accelerator.is_main_process:
-                    print(f"[pause] step {self.step}: paused generation")
+                    print(f"[pause] step {self.step}: paused generation | GPU max allocated "
+                          f"{torch.cuda.max_memory_allocated() / 1e9:.1f} GB, reserved {torch.cuda.memory_reserved() / 1e9:.1f} GB", flush=True)
                 # with EMA on, pause-time samples/metrics use the EMA weights
                 # (UNIDAD_EMA_EVAL=0 to keep the raw weights)
                 _use_ema = self.gen_ema is not None and os.environ.get("UNIDAD_EMA_EVAL", "1") == "1"
