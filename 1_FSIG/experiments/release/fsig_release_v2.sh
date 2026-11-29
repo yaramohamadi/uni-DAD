@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # v2 release run for FSIG: paper Appx 8.1 recipe + stabilisers + in-training eval.
 #
-# Usage: bash 1_FSIG/experiments/release/fsig_release_v2.sh <babies|metfaces>
+# Usage: bash 1_FSIG/experiments/release/fsig_release_v2.sh <babies|sunglasses|metfaces|cat>
 #
 # Changes vs the paper recipe (all opt-in in the code, set here):
 #   EMA of generator weights   UNIDAD_EMA_DECAY (per generator update; G updates every 5 iters)
@@ -12,10 +12,10 @@
 # repo evaluator (5K samples, NFE 3, FID + Intra-LPIPS) on the same GPU, then continues.
 set -Eeuo pipefail
 
-DS="${1:?usage: fsig_release_v2.sh <babies|metfaces>}"
+DS="${1:?usage: fsig_release_v2.sh <babies|sunglasses|metfaces|cat>}"
 case "$DS" in
-  babies)   A=0.25 ;;
-  metfaces) A=0.75 ;;
+  babies|sunglasses) A=0.25 ;;   # close domains (paper Appx 8.1)
+  metfaces|cat)      A=0.75 ;;   # distant domains
   *) echo "unknown dataset $DS"; exit 1 ;;
 esac
 SRC_W=$(python3 -c "print(1-$A)")
@@ -49,7 +49,7 @@ export UNIDAD_GRAD_CHECKPOINT="${UNIDAD_GRAD_CHECKPOINT:-1}"
 export BATCH_SIZE="${BATCH_SIZE:-2}"
 export GRAD_ACCUM_STEPS="${GRAD_ACCUM_STEPS:-1}"
 export UNIDAD_EMA_DECAY="${UNIDAD_EMA_DECAY:-0.998}"
-export UNIDAD_LR_DECAY_START="${UNIDAD_LR_DECAY_START:-0.5}"
+export UNIDAD_LR_DECAY_START="${UNIDAD_LR_DECAY_START-0.5}"   # set to empty to disable the decay
 export UNIDAD_LR_MIN_RATIO="${UNIDAD_LR_MIN_RATIO:-0.1}"
 
 # ---- snapshots + eval during training ----
