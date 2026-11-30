@@ -2126,16 +2126,33 @@ class Trainer:
                 if self.accelerator.is_main_process:
                     print(f"[pause] step {self.step}: paused generation | GPU max allocated "
                           f"{torch.cuda.max_memory_allocated() / 1e9:.1f} GB, reserved {torch.cuda.memory_reserved() / 1e9:.1f} GB", flush=True)
-                # with EMA on, pause-time samples/metrics use the EMA weights
-                # (UNIDAD_EMA_EVAL=0 to keep the raw weights)
-                _use_ema = self.gen_ema is not None and os.environ.get("UNIDAD_EMA_EVAL", "1") == "1"
-                if _use_ema:
-                    self._gen_ema_swap()
-                try:
-                    self._paused_generate()
-                finally:
+                # UNIDAD_SDP_SAVE_AT_PAUSE=1: keep the generator weights of every pause step
+                # (the regular save() overwrites one checkpoint every log_iters steps)
+                if os.environ.get("UNIDAD_SDP_SAVE_AT_PAUSE", "0") == "1" and self.accelerator.is_main_process:
+                    pdir = os.path.join(self.output_path, f"pause_{self.step:06d}")
+                    os.makedirs(pdir, exist_ok=True)
+                    gen = self.accelerator.unwrap_model(self.model.feedforward_model)
+                    torch.save({k: v.detach().cpu() for k, v in gen.state_dict().items()},
+                               os.path.join(pdir, "generator.bin"))
+                    if self.gen_ema is not None:
+                        torch.save(self._gen_ema_state_dict(), os.path.join(pdir, "generator_ema.bin"))
+                    print(f"[pause] saved generator weights -> {pdir}", flush=True)
+                # Pause-time samples/metrics: UNIDAD_EMA_EVAL=1 (default) uses the EMA weights when EMA
+                # is on, 0 the raw weights, "both" scores raw and then EMA (run name + "_ema").
+                _mode = os.environ.get("UNIDAD_EMA_EVAL", "1") if self.gen_ema is not None else "0"
+                passes = {"1": [True], "0": [False], "both": [False, True]}.get(_mode, [False])
+                base_name = self.args.gen_training_name
+                for _use_ema in passes:
                     if _use_ema:
                         self._gen_ema_swap()
+                    if _mode == "both" and _use_ema:
+                        self.args.gen_training_name = f"{base_name}_ema"
+                    try:
+                        self._paused_generate()
+                    finally:
+                        self.args.gen_training_name = base_name
+                        if _use_ema:
+                            self._gen_ema_swap()
                 self.accelerator.wait_for_everyone()
 
             # checkpoint space safe
