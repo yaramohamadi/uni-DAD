@@ -1022,7 +1022,7 @@ class Trainer:
                     if i == 0:
                         debug_pil = single_pil
 
-                    imgs_for_grid.append(img_cpu[i:i+1])
+                    imgs_for_grid.append(img_cpu)   # img_cpu is one image; [i:i+1] was empty for i > 0
 
                 """ FOR FEW DENOISING STEPS VERSION
                 imgs_for_grid = []

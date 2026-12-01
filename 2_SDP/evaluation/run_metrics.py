@@ -436,7 +436,8 @@ def evaluate_group(
     device: torch.device,
 ) -> Optional[tuple[torch.Tensor, tuple[float, float, float]]]:
     """Load generated images for a directory and compute metrics for the group."""
-    gen_paths = list_images(gen_dir)
+    # grid.png is a preview made from the seeds, not a sample: counting it would score a seed twice
+    gen_paths = [p for p in list_images(gen_dir) if p.name != "grid.png"]
     if not gen_paths:
         LOGGER.warning("No generated images found in %s; skipping group.", gen_dir)
         return None
