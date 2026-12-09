@@ -63,6 +63,7 @@ If you do not use `conda`, adapt the commands inside `setup_env.sh` to your envi
 | Sunglasses | ✗ | **25.81** | **0.486** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/sunglasses-no-target-teacher) |
 | MetFaces | ✓ | **58.93** | **0.372** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) |
 | MetFaces | ✗ | **67.12** | **0.394** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces-no-target-teacher) |
+| Cats | ✓ | **61.60** | **0.334** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/cats) |
 
 **Source model for training**: download the [Guided-DDPM weights trained on FFHQ 256×256](https://github.com/yandex-research/ddpm-segmentation) and save them as `1_FSIG/checkpoints/ffhq.pt`. Point `--model_id` or `CHECKPOINT_INIT` to this file.
 
