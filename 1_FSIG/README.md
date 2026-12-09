@@ -56,12 +56,15 @@ If you do not use `conda`, adapt the commands inside `setup_env.sh` to your envi
 
 ## Weights
 
-Uni-DAD generators for few-shot image generation (10-shot, NFE = 3, with target teacher), on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG):
+Uni-DAD generators for few-shot image generation (10-shot, NFE = 3), on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG). *Target teacher* = trained with the target teacher $\epsilon_{trg}$ (✓) or the variant without it (✗):
 
-| Target domain (10-shot) | FID ↓ (5K samples) | Intra-LPIPS ↑ | Download |
-|---|---|---|---|
-| Babies | **46.03** | **0.436** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) |
-| MetFaces | **58.93** | **0.372** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) | 
+| Target domain (10-shot) | Target teacher | FID ↓ (5K samples) | Intra-LPIPS ↑ | Download |
+|---|---|---|---|---|
+| Babies | ✓ | **46.03** | **0.436** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) |
+| Babies | ✗ | **47.02** | **0.459** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies-no-target-teacher) |
+| Sunglasses | ✗ | **25.81** | **0.486** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/sunglasses-no-target-teacher) |
+| MetFaces | ✓ | **58.93** | **0.372** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) |
+| MetFaces | ✗ | **67.12** | **0.394** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces-no-target-teacher) |
 
 Cats and the SDP subjects (cat2, teapot) are coming soon.
 
