@@ -234,5 +234,3 @@ bash 1_FSIG/experiments/release/fsig_release_v2.sh babies
 ```
 
 `fsig_release.sh` is the paper-settings version (no EMA): it trains first, then scores all snapshots.
-
-On 10-shot Babies (one seed, one RTX 6000 Ada, batch size 2), the EMA snapshots were much more stable than the raw generator: between 3K and 8K iterations the EMA FID stayed within about 9 points, while a run without these options (and with batch size 1) moved by about 38 points over the same iterations. This is a single-seed observation, not a controlled ablation.
