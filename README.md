@@ -55,6 +55,7 @@ We evaluate `Uni-DAD` on two comprehensive benchmarks for few-shot image generat
 | MetFaces | ✓ | **58.93** | **0.372** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) |
 | MetFaces | ✗ | **67.12** | **0.394** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces-no-target-teacher) |
 | Cats | ✓ | **61.60** | **0.334** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/cats) |
+| Cats | ✗ | **211.08** | **0.400** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/cats-no-target-teacher) |
 
 ## Getting Started
 
