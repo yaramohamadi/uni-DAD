@@ -32,7 +32,6 @@ We evaluate `Uni-DAD` on two comprehensive benchmarks for few-shot image generat
 - ⚠️ **2026-03-17** — The current codebase is an initial release and has not yet been fully tested.
 - 🚀 **2026-03-23** — Uploaded the first version of the SDP code.
 - 🤗 **2026-12-09** — Released FSIG weights for all four 10-shot datasets (Babies, Sunglasses, MetFaces, Cats) on [Hugging Face](https://huggingface.co/elbahramino/uni-DAD-FSIG). See [Released Weights](#released-weights).
-- 🔜 **Coming soon** — SDP weights (cat2, teapot).
 
 ## Table of Contents
 
