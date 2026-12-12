@@ -51,6 +51,7 @@ We evaluate `Uni-DAD` on two comprehensive benchmarks for few-shot image generat
 |---|---|---|---|---|
 | Babies | ✓ | **46.03** | **0.436** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies) |
 | Babies | ✗ | **47.02** | **0.459** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/babies-no-target-teacher) |
+| Sunglasses | ✓ | **23.32** | **0.471** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/sunglasses) |
 | Sunglasses | ✗ | **25.81** | **0.486** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/sunglasses-no-target-teacher) |
 | MetFaces | ✓ | **58.93** | **0.372** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces) |
 | MetFaces | ✗ | **67.12** | **0.394** | [Weights](https://huggingface.co/elbahramino/uni-DAD-FSIG/tree/main/FSIG/metfaces-no-target-teacher) |
